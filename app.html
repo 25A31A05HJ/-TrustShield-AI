@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TrustShield AI</title>
+<link rel="stylesheet" href="css/style.css">
+<script>if (!sessionStorage.getItem('ts_user')) location.replace('index.html');</script>
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+<nav class="glass">
+  <strong>🛡️ TrustShield AI</strong>
+  <a href="#home">Home</a>
+  <a href="#face">Face &amp; Video</a>
+  <a href="#kyc">Live KYC</a>
+  <a href="#voice">Voice</a>
+  <a href="#report">Report</a>
+  <button class="btn" id="logout">Sign out</button>
+</nav>
+
+<div class="wrap">
+<section id="home" class="page">
+  <div class="card glass">
+    <h2>Welcome, <span id="who"></span></h2>
+    <p class="muted">Run any check, then open the Report to see one combined fraud risk and record your decision. Everything is processed on this device.</p>
+  </div>
+  <div class="cards">
+    <a class="glass" href="#face"><div class="icon">🎭</div><h3>DeepFake Hunter</h3><p class="muted">Check a photo or video for facial inconsistencies. A video's sound is checked too.</p></a>
+    <a class="glass" href="#kyc"><div class="icon">🪪</div><h3>Live KYC check</h3><p class="muted">Random blink and head-turn challenges through your camera.</p></a>
+    <a class="glass" href="#voice"><div class="icon">🎙️</div><h3>VoiceGuard</h3><p class="muted">Check a recording for synthetic-voice signs and scam language.</p></a>
+    <a class="glass" href="#report"><div class="icon">📋</div><h3>Evidence report</h3><p class="muted">Combined risk, reviewer decision, print or export.</p></a>
+  </div>
+  <div class="card glass"><p class="muted tiny">These are screening indicators from signal measurements, not a trained deepfake classifier and not proof. A good fake can pass and a genuine low-quality file can be flagged. A person should make the final decision.</p></div>
+</section>
+
+<section id="face" class="page" hidden>
+  <div class="card glass">
+    <h2>DeepFake Hunter</h2>
+    <p class="muted">Upload a clear face photo, or a video (first 15 seconds are analysed). Use a video for KYC review.</p>
+    <label class="drop" id="faceDrop"><input type="file" id="faceFile" accept="image/*,video/*"><strong>📤 Click or drop a photo / video here</strong><br><span class="muted tiny">JPG, PNG, WEBP, MP4, WEBM</span></label>
+    <div id="facePreview"></div>
+    <progress id="faceProg" max="100" value="0" hidden></progress>
+    <p id="faceStatus" class="muted" role="status"></p>
+  </div>
+  <div id="faceResult"></div>
+</section>
+
+<section id="kyc" class="page" hidden>
+  <div class="card glass">
+    <h2>Live KYC liveness check</h2>
+    <p class="muted">Sit facing the light with one face in view. Follow the random instructions. A replayed photo or video usually cannot.</p>
+    <video id="cam" class="mirror" playsinline muted hidden></video>
+    <div class="challenge" id="challenge" role="status"></div>
+    <div class="row"><button class="btn primary" id="kycStart">📷 Start camera check</button><button class="btn" id="kycStop" disabled>Stop</button></div>
+  </div>
+  <div id="kycResult"></div>
+</section>
+
+<section id="voice" class="page" hidden>
+  <div class="card glass">
+    <h2>VoiceGuard</h2>
+    <p class="muted">Upload or record at least 5 seconds of speech.</p>
+    <label class="drop" id="voiceDrop"><input type="file" id="voiceFile" accept="audio/*,video/*"><strong>📤 Click or drop a voice recording here</strong><br><span class="muted tiny">WAV, MP3, M4A, OGG, WEBM</span></label>
+    <div class="row"><button class="btn" id="recBtn">🔴 Record with microphone</button></div>
+    <audio id="player" controls hidden></audio>
+    <label>Optional: a genuine recording of the same person, to compare voices<input type="file" id="refFile" accept="audio/*,video/*"></label>
+    <p id="voiceStatus" class="muted" role="status"></p>
+  </div>
+  <div id="voiceResult"></div>
+  <div class="card glass">
+    <h3>Impersonation / scam language check</h3>
+    <label>Type or paste what the caller said<textarea id="script" rows="4" placeholder="Example: This is your bank manager. Share the OTP immediately or your account will be blocked."></textarea></label>
+    <div class="row"><button class="btn primary" id="scriptBtn">Check words</button></div>
+    <div id="scriptResult"></div>
+  </div>
+</section>
+
+<section id="report" class="page" hidden>
+  <div id="reportBody"></div>
+  <div class="card glass">
+    <h3>Human review</h3>
+    <label>Case reference<input id="caseRef" placeholder="e.g. KYC-1042"></label>
+    <label>Decision<select id="decision"><option>Pending</option><option>Approved as genuine</option><option>Rejected as fraud</option><option>Escalated for more checks</option></select></label>
+    <label>Reviewer notes<textarea id="notes" rows="3"></textarea></label>
+    <div class="row noprint"><button class="btn primary" id="printBtn">🖨️ Print / save PDF</button><button class="btn" id="exportBtn">⬇️ Export JSON</button><button class="btn" id="clearBtn">Start new case</button></div>
+  </div>
+</section>
+</div>
+
+<script src="js/bg.js"></script>
+<script src="vendor/face-api.js"></script>
+<script src="js/common.js"></script>
+<script src="js/face.js"></script>
+<script src="js/voice.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

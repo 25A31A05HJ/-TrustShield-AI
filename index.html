@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TrustShield AI · Sign in</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="login">
+<canvas id="bg" aria-hidden="true"></canvas>
+<main class="auth glass">
+  <div class="orb" aria-hidden="true"><span></span></div>
+  <h1>TrustShield <em>AI</em></h1>
+  <p class="muted">DeepFake Hunter + VoiceGuard. Check a face, a video or a voice before you trust it.</p>
+  <div class="tabs" role="tablist">
+    <button type="button" id="tabIn" class="active">Sign in</button>
+    <button type="button" id="tabUp">Create account</button>
+  </div>
+  <form id="authForm" novalidate>
+    <label id="nameRow" hidden>Full name<input id="name" autocomplete="name"></label>
+    <label>Email<input id="email" type="email" autocomplete="username" required></label>
+    <label>Password<input id="pass" type="password" autocomplete="current-password" required></label>
+    <p id="msg" class="error" role="alert"></p>
+    <button class="btn primary wide" id="submit">Sign in</button>
+  </form>
+  <button type="button" class="btn ghost wide" id="demo">Try the demo (no account)</button>
+  <p class="tiny muted">Demo sign-in: accounts are stored only in this browser. Your files are never uploaded.</p>
+</main>
+<script src="js/bg.js"></script>
+<script src="js/auth.js"></script>
+</body>
+</html>
