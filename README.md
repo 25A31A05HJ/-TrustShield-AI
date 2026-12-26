@@ -173,11 +173,6 @@ python -m http.server 8000
 
 ---
 
-## 🙏 Credits
-
-🤖 Face detection uses [face-api](https://github.com/vladmandic/face-api) (MIT licence, included in `vendor/`).
-
----
 
 ## 👩‍💻 Developer
 
