@@ -6,7 +6,7 @@
 
 **🔍 Verify the face. 👂 Verify the voice. 🧠 Then decide.**
 
-## 🌐 [🚀 LIVE DEMO – CLICK HERE 🚀](https://resonant-valkyrie-12fef3.netlify.app)
+## 🌐 [🚀 LIVE DEMO – CLICK HERE 🚀](https://admirable-cupcake-10a22d.netlify.app)
 
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
 ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
